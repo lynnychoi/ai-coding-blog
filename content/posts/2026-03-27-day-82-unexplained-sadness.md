@@ -102,7 +102,7 @@ notes: "이유없이 우울한 날 출산 82일차 산후우울감 전혀 없었
 ---
 ## 갑자기 내 기분이 왜 이래?
 
-그~렇~게 서운해할 만한 말이 아니다. 근데 그 순간부터 기분이 쭉 내려갔다. 아기를 보다 말고 그 말이 자꾸 맴돌면서 멍때리게 됐다.
+그렇게 서운해할 만한 말이 아니다. 근데 그 순간부터 기분이 쭉 내려갔다. 아기를 보다 말고 그 말이 자꾸 맴돌면서 멍때리게 됐다.
 
 남편이 드디어 귀가했다. 그런데도 마음이 계속 가라앉아 있었다. 남편도 일이 힘들어 보였고 피곤해 보였다. *지금 나를 챙길 상황이 아니구나* 하는 생각이 들었다.
 
@@ -192,4 +192,4 @@ notes: "이유없이 우울한 날 출산 82일차 산후우울감 전혀 없었
 
 ~~그리고 나중에 생각해보니, 산후우울감이라고 부를 만한 그런 크기의 우울감도 아니었던 것 같다.~~
 
-![Gonna be alright](https://media.giphy.com/media/TbOdCAtifvGH0X8eAG/giphy.gif)![Denzel Washington Love GIF](https://media.giphy.com/media/IorAqDrjKiDcc3QdN3/giphy.gif)
+![Gonna be alright](https://media.giphy.com/media/TbOdCAtifvGH0X8eAG/giphy.gif)
