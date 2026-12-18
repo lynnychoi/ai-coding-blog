@@ -1,0 +1,55 @@
+.page { padding: 3.6rem 0 5rem; }
+.hero { padding: 1.3rem 0 2.2rem; border-bottom: 1px solid var(--border); }
+.eyebrow { color: var(--accent); font: 600 .75rem/1.4 'Fira Code', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.title { margin-top: .7rem; font-size: clamp(2.1rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -.055em; }
+.lead { margin-top: 1rem; color: var(--text-2); font-size: 1rem; line-height: 1.75; max-width: 43rem; }
+.subnav { display: flex; flex-wrap: wrap; gap: .65rem; padding: 1.25rem 0 1.5rem; }
+.subnav a { color: var(--text-2); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: .65rem 1rem; font-size: .9rem; }
+.subnav a:hover, .subnav a.active { color: var(--text); border-color: var(--accent-border); background: var(--accent-dim); }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; padding: 1rem 0 2rem; }
+.summary > div { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 1rem; }
+.summary strong { display: block; font-size: .95rem; }
+.summary span { display: block; color: var(--text-2); font-size: .82rem; margin-top: .45rem; line-height: 1.5; }
+.day { padding: 2.2rem 0 2.7rem; border-top: 1px solid var(--border); }
+.dayHead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.dayDate { font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 750; line-height: 1; letter-spacing: -.05em; }
+.dayWeek { color: var(--text-2); font-size: .95rem; }
+.area { margin: .55rem 0 1.1rem; color: var(--accent); font-size: .9rem; font-weight: 600; }
+.stop { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.stopTitle { font-size: 1.12rem; font-weight: 650; }
+.time { color: var(--accent-purple); font-size: .9rem; white-space: nowrap; }
+.stopDetail { grid-column: 1 / -1; color: var(--text-2); font-size: .95rem; line-height: 1.65; }
+.detailLink { display: inline-flex; margin-top: 1.1rem; padding: .85rem 1rem; color: #09130f; background: var(--accent); border-radius: 9px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+.note { margin: 1.25rem 0; padding: 1rem 1.1rem; background: var(--surface); border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; color: var(--text-2); font-size: .9rem; line-height: 1.7; }
+.section { padding: 2rem 0 2.4rem; border-top: 1px solid var(--border); scroll-margin-top: 5.5rem; }
+.sectionTitle { font-size: 1.45rem; letter-spacing: -.025em; margin-bottom: .45rem; }
+.sectionTitleSpaced { margin-top: 2rem; }
+.sectionIntro { color: var(--text-2); line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem; }
+.choice { min-width: 0; max-width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 1.25rem 1.3rem; margin: 1.1rem 0; }
+.choice h3 { font-size: 1.05rem; line-height: 1.5; margin-bottom: .5rem; }
+.choice p, .choice li { color: var(--text-2); font-size: 1rem; line-height: 1.72; overflow-wrap: anywhere; }
+.choice ul { margin: .5rem 0 0 1.15rem; }
+.choice li + li { margin-top: .3rem; }
+.tag { display: inline-block; margin-left: .45rem; padding: .18rem .48rem; border: 1px solid var(--accent-border); color: var(--accent); border-radius: 999px; font-size: .82rem; vertical-align: .08rem; }
+.link { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.small { color: var(--text-2); font-size: .84rem; line-height: 1.65; margin-top: .5rem; }
+.sources { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.sources summary { cursor: pointer; color: var(--text-2); font-size: .9rem; }
+.sourceList { display: flex; flex-direction: column; gap: .6rem; margin-top: .9rem; }
+.sourceList a { color: var(--text-2); font-size: .85rem; }
+@media (max-width: 640px) {
+  .page { padding-top: 2.2rem; }
+  .hero { padding-bottom: 1.6rem; }
+  .summary { grid-template-columns: 1fr; gap: .55rem; padding-bottom: 1.45rem; }
+  .summary > div { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .8rem .9rem; }
+  .summary span { margin-top: 0; text-align: right; }
+  .day { padding: 1.8rem 0 2rem; }
+  .dayHead { align-items: baseline; }
+  .stop { padding: 1rem 0; }
+  .stopTitle { font-size: 1.05rem; }
+  .stopDetail { font-size: .88rem; }
+  .section { padding: 1.6rem 0 2rem; }
+  .choice { padding: 1.05rem; }
+  .grid { grid-template-columns: 1fr; }
+}

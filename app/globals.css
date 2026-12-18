@@ -844,6 +844,9 @@ body {
 @media (max-width: 640px) {
   .site-wrapper { padding: 0 1.25rem; }
   .header-inner { padding: 1rem 1.25rem; }
+  .site-nav { gap: 0; flex-shrink: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; font-size: 0.7rem; padding: 0.25rem 0.34rem; }
   .hero {
     min-height: 100svh;
     padding: 5rem 0 6rem;
