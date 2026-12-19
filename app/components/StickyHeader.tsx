@@ -49,7 +49,6 @@ export default function StickyHeader() {
           <a href="/blog" className="nav-link">Dev Log</a>
           <a href="/writings" className="nav-link">Writing</a>
           <a href="/projects" className="nav-link">Projects</a>
-          <a href="/okinawa" className="nav-link">여행</a>
           <a href="/about" className="nav-link">About</a>
           {loggedIn && (
             <a href="/cooking" className="nav-link" style={{ color: "var(--text-3)", fontSize: "0.8em" }}>🍳</a>
