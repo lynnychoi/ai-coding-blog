@@ -17,12 +17,20 @@ function Card({ title, label, children }: { title: string; label?: string; child
   return <article className={styles.choice}><h3>{title}{label && <span className={styles.tag}>{label}</span>}</h3>{children}</article>;
 }
 
+function OptionGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className={styles.optionGroup}><h3>{title}</h3><ol>{children}</ol></section>;
+}
+
+function Option({ title, children }: { title: string; children: React.ReactNode }) {
+  return <li><h4>{title}</h4>{children}</li>;
+}
+
 export default function OkinawaGuide() {
   return <article className={styles.page}>
     <header className={styles.hero}>
       <p className={styles.eyebrow}>TRAVEL NOTES · WITH BABY</p>
       <h1 className={styles.title}>장소 · 식사 · 아기 정보</h1>
-      <p className={styles.lead}>한곳을 정답처럼 고르지 않고, 날씨와 아기 컨디션에 맞춰 고를 수 있도록 가까운 선택지와 이유를 적었어요.</p>
+      <p className={styles.lead}>고우리섬과 나고의 식사·관광·커피 정보를 모았어요.</p>
     </header>
     <TripNav active="guide" />
 
@@ -40,14 +48,14 @@ export default function OkinawaGuide() {
       <h2 className={styles.sectionTitle}>12.25 금 · 츄라우미 수족관</h2>
       <p className={styles.sectionIntro}>실내 중심으로 구경하고 아기 낮잠 시간에 맞춰 리조트로 돌아오는 날. 공식 안내상 수족관은 8:30–18:30, 입장은 17:30까지예요. 유모차로 이동하기 좋고, 혼잡하면 아기띠를 보조로 준비하세요.</p>
       <div className={styles.grid}>
-        <Card title="점심 1 · 이노(イノー)" label="식사 선택"><p>해양박공원 안의 오키나와 요리 뷔페. 메뉴를 나눠 먹기 편한 선택지지만, 크리스마스 운영·요금·유아용 의자와 혼잡 여부는 당일 전에 확인하세요.</p></Card>
-        <Card title="점심 2 · 오션블루" label="가벼운 식사"><p>수족관 안 대형 수조를 보며 쉬어가기 좋은 카페. 좌석 대기 가능성이 있어, 아기 식사 시간을 우선하면 이노와 비교해 선택하세요.</p></Card>
+        <Card title="점심 1 · 이노(イノー)" label="뷔페"><p>해양박공원 안의 오키나와 요리 뷔페. 여러 메뉴 중 나눠 먹기 편해요. 크리스마스 운영·요금·유아용 의자와 혼잡 여부는 당일 전에 확인하세요.</p></Card>
+        <Card title="점심 2 · 오션블루" label="수족관 카페"><p>수족관 안 대형 수조를 보며 쉬어가기 좋은 카페. 좌석 대기 가능성이 있어 아기 식사 시간과 대기를 함께 보고 고르세요.</p></Card>
       </div>
       <div className={styles.grid}>
         <Card title="크리스마스 수조 · 산타 촬영"><p>공식 행사 안내에는 12월 24·25일 10:00, 12:00, 14:00 회차가 올라와 있어요. 수조 전시와 촬영은 무료 안내지만, 촬영 대기·당일 변경을 확인하고 하나만 골라 관람하면 부담이 적어요. <Link href={s.christmas}>2026 크리스마스 행사</Link></p></Card>
-        <Card title="무료 돌고래 쇼"><p>오키짱 극장은 수족관 외부라 날씨와 바람이 괜찮을 때 선택하세요. 공연 시각은 날짜별 공식 일정 확인. 유모차 이동은 편하지만 객석에서 아기를 안고 관람할 수 있어 겉옷을 챙기세요. <Link href="https://oki-churaumi.jp/area/surrounding-area/okityan-theater/">공연 안내</Link></p></Card>
+        <Card title="무료 돌고래 쇼"><p>오키짱 극장은 수족관 외부라 날씨가 맑고 바람이 약할 때 보기 좋아요. 공연 시각은 날짜별 공식 일정 확인. 객석에서는 아기를 안고 관람하므로 겉옷을 챙기세요. <Link href="https://oki-churaumi.jp/area/surrounding-area/okityan-theater/">공연 안내</Link></p></Card>
       </div>
-      <Card title="별도 실내 선택 · 열대 드림센터" label="식물원"><p>수족관 옆 온실 식물원으로 난·열대 꽃과 과일, 카페를 볼 수 있어요. 공식 안내는 약 1시간 체험, 성인 ¥760·중학생 이하 무료. 시설 대부분은 유모차 이동 가능하고 엘리베이터도 있어요. 2026년 7월부터 매주 수요일 휴관(12월 25일은 금요일). 수족관과 둘 다 보기보다 아기 컨디션에 맞춰 하나를 고르세요. <Link href={s.dream}>시설·요금 안내</Link> · <Link href={s.dreamAccess}>유모차·접근성 안내</Link></p></Card>
+      <Card title="실내 방문 옵션 · 열대 드림센터" label="식물원"><p>수족관 옆 온실 식물원으로 난·열대 꽃과 과일, 카페를 볼 수 있어요. 공식 안내는 약 1시간 체험, 성인 ¥760·중학생 이하 무료. 시설 대부분은 유모차 이동 가능하고 엘리베이터도 있어요. 2026년 7월부터 매주 수요일 휴관(12월 25일은 금요일). 수족관과 둘 다 보기보다 아기 컨디션에 맞춰 하나를 고르세요. <Link href={s.dream}>시설·요금 안내</Link> · <Link href={s.dreamAccess}>유모차·접근성 안내</Link></p></Card>
       <aside className={styles.note}>저녁은 리조트 브라세리 뷔페가 가장 간편하지만, 12월 24일–1월 3일 성인 특별 메뉴가 ¥8,000으로 안내돼요. 예약과 아기 요금은 직접 확인하세요. 부담되면 호텔의 다른 식당이나 객실 휴식으로 바꿔도 충분합니다. <Link href={s.orionHoliday}>연말 메뉴</Link> · <Link href={s.orionRestaurant}>레스토랑 안내</Link></aside>
     </section>
 
@@ -55,26 +63,40 @@ export default function OkinawaGuide() {
       <h2 className={styles.sectionTitle}>12.26 토 · 북부 렌터카 8시간</h2>
       <p className={styles.sectionIntro}>아래 A·B 중 하나만 고르는 날이에요. A는 바다 풍경과 식사, B는 비·추위에 대응하기 좋은 테마파크 중심이에요. 실제 이동 시간은 도로·주차·수유·기저귀 교체 시간을 포함해 여유 있게 잡으세요.</p>
       <Card title="코스 A · 고우리섬과 바다" label="날씨가 맑을 때">
-        <ul>
-          <li><b>점심 · 쿠루마에비 키친 TAMAYA</b> — 고우리대교 바로 근처. 직접 키운 보리새우를 튀김·새우덮밥 등으로 먹는 식당이에요. 11:30–18:00 L.O., 공식 안내상 연중무휴. 식사와 기저귀 교체 뒤 다리 전망을 보러 가기 좋아요. <Link href={s.tamaya}>공식 영업 안내</Link></li>
-          <li><b>고우리대교 전망</b> — 다리를 건너며 바다 풍경을 보고, 바람이 강하면 차에서 내리는 시간을 짧게 하세요. 해변은 모래 구간과 계단이 있어 유모차보다 아기띠가 편합니다.</li>
-          <li><b>실내 선택 · 고우리 오션타워</b> — 조개 전시관·실내 전망 공간과 카페가 있어 바람이 차가울 때 쉬기 좋아요. 성인 입장료와 운영 시각은 방문 전 확인. 카페에서 피자·과일 디저트도 선택할 수 있어 아이와 나눠 먹기 편합니다. <Link href="https://www.kouri-oceantower.com/english/">공식 시설 안내</Link></li>
-          <li><b>간단 대안 · 쉬림프 웨건</b> — 새우 플레이트와 바다 전망이 매력적이지만, 테라스 이동에 계단·대기가 있을 수 있어 유모차 중심이면 TAMAYA를 우선 추천해요. 포장 가능 여부는 당일 확인.</li>
-          <li><b>커피 · FLAP COFFEE Nago</b> — 스페셜티 원두, 핸드드립·라떼와 구움과자. 유아 동반 후기가 있고 나고 시내 쪽이라 복귀 전에 들르는 후보예요. 목요일 휴무 안내가 있어 토요일 영업을 출발 전에 재확인하세요. <Link href={s.flap}>매장 안내</Link></li>
-        </ul>
-        <p className={styles.small}>추천 이유: 전망과 오키나와 북부의 바다를 경험하면서, 식사는 다리 근처 한 곳으로 묶어 차 이동을 줄일 수 있어요. 다만 비·강풍에는 바깥 관람이 짧아질 수 있습니다.</p>
+        <p>식사·구경·커피를 각각 골라 조합해요. 유모차 중심이면 평탄한 실내 시설을 우선하고, 해변 모래 구간은 아기띠가 편합니다.</p>
+        <OptionGroup title="점심">
+          <Option title="옵션 1 · 쿠루마에비 키친 TAMAYA"><p>고우리대교 근처의 새우 전문점. 직접 기른 차새우를 회·튀김·새우튀김 정식으로 맛볼 수 있어요. <b>추천 메뉴:</b> 새우튀김 정식 또는 TAMAYA 세트. 공식 안내는 11:30–18:00 주문 마감, 정기 휴무 없음. 아기의자와 유모차 자리는 매장에 문의하세요. <Link href={s.tamaya}>공식 메뉴·영업 안내</Link></p></Option>
+          <Option title="옵션 2 · Ocean Blue 피자"><p>고우리 오션타워 안 레스토랑. 바다와 다리를 보며 피자·파스타·어린이 메뉴를 먹을 수 있어요. <b>추천 메뉴:</b> 섬돼지 바질 피자, 아구 돼지고기와 채소 피자. 공식 안내는 11:00–17:00, 식사 주문은 16:00 마감. 편하게 식사하고 싶거나 바람을 피하고 싶을 때 좋아요. <Link href={s.oceanBlue}>공식 메뉴·영업 안내</Link></p></Option>
+          <Option title="옵션 3 · KOURI SHRIMP (구 Shrimp Wagon)"><p>대표 메뉴는 갈릭 쉬림프 플레이트. 새우 요리를 맛보고 싶거나 포장 식사를 원할 때 후보예요. 공식 사이트에서 최신 영업 공지를 확인하고, 좌석·유모차 진입·포장 가능 여부는 방문 당일 문의하세요. <Link href={s.kouriShrimp}>공식 매장 안내</Link></p></Option>
+        </OptionGroup>
+        <OptionGroup title="투어">
+          <Option title="옵션 1 · 고우리대교 전망"><p>차로 다리를 건너며 바다를 보고, 섬 쪽 전망 공간에 잠깐 정차해요. 바람이 세면 차에서 내리는 시간을 줄이세요. 해변은 모래와 계단이 있어 유모차보다 아기띠가 편합니다.</p></Option>
+          <Option title="옵션 2 · 고우리 오션타워"><p>조개 박물관과 실내 전망대를 보고, 정원은 카트로 올라가요. 10:00–18:00(최종 입장 17:30), 성인 ¥1,000·6–15세 ¥500·6세 미만 무료. 유모차 무료 대여와 기저귀 교환대가 있지만 수유실은 없고, 옥상은 계단으로 올라가요. <Link href={s.kouriTower}>공식 시설·요금 안내</Link> · <Link href={s.kouriTowerFaq}>유모차·수유 안내</Link></p></Option>
+          <Option title="옵션 3 · 하트록 전망"><p>티누 해변의 바위와 바다를 보는 짧은 방문지예요. 해변으로 내려가는 길이 울퉁불퉁하고 모래가 있어 아기띠를 준비하세요. 바람이 강하거나 아기가 졸리면 건너뛰어도 됩니다.</p></Option>
+        </OptionGroup>
+        <OptionGroup title="커피">
+          <Option title="옵션 1 · 고우리섬 카페"><p>2026년 12월 4일 프리오픈한 섬 안 카페. 커피와 디저트를 짧게 즐기기 좋아요. 공식 안내는 11:00–17:00, 수·목 휴무라 토요일 후보로 적합합니다. 좌석·유모차 입장은 방문 전 확인하세요. <Link href={s.kouriCafe}>매장 공식 안내</Link></p></Option>
+          <Option title="옵션 2 · Cafe FUKURUBI"><p>바다 전망 카페. 커피·라떼와 피자, 흑당 프렌치토스트를 함께 즐길 수 있어요. 정오부터 일몰 무렵까지 운영하지만 휴무일이 달마다 달라 당일 확인이 필요합니다. <Link href={s.fukurubi}>공식 메뉴·영업 안내</Link></p></Option>
+          <Option title="옵션 3 · FLAP COFFEE Nago"><p>나고 쪽 복귀 길에 들를 스페셜티 커피숍. 핸드드립·라떼와 구움과자가 있어 커피 맛을 챙기고 싶을 때 좋아요. 안내 영업시간은 8:00–17:00, 목요일 휴무. 아기의자·유모차 자리는 매장에 확인하세요. <Link href={s.flap}>매장 안내</Link></p></Option>
+        </OptionGroup>
+        <p className={styles.small}><b>추천 조합:</b> 맑으면 TAMAYA 점심 → 대교 전망 → 고우리섬 카페. 추워지거나 비가 오면 Ocean Blue 점심 → 오션타워 → 나고 복귀 후 FLAP COFFEE. 하루에 모두 넣기보다 이동·낮잠 시간에 맞춰 고르세요.</p>
       </Card>
-      <Card title="코스 B · 나고 실내·테마파크" label="비·추위 대안">
-        <p>나고 파인애플 파크와 오키나와 후르츠 랜드는 가까워 같은 날 둘 다 가능하지만, 8시간 렌터카와 아기 낮잠을 생각하면 <b>둘 중 한 곳만 여유 있게</b> 보는 편을 추천해요.</p>
-        <ul>
-          <li><b>선택 1 · 나고 파인애플 파크</b> — 자동 운전 파인애플 카트와 파인애플 열차, 실내 전시·상점. 공식 요금은 성인 ¥1,500, 4세 미만 무료, 10:00–18:00(최종 입장 17:30), 관람 약 60분 이상. 유모차 이용 가능, 0세도 카트 탑승 가능으로 안내돼 있어요. 바깥 산책 구간도 있으니 비옷·겉옷 준비. <Link href={s.pineapple}>공식 FAQ·운영 정보</Link></li>
-          <li><b>점심 선택</b> — 파크 안 레스토랑 Palm Tree(11:00–17:00 안내)에서 쉬거나, 메뉴가 맞지 않으면 오키나와 소바집 우둔(御殿) 나고점으로 이동. 우둔은 아기 음식 반입·좌식 공간·수유실 안내가 있어 가족 식사에 적합하지만, 지점 운영시간과 유아 의자는 방문 전 전화로 확인하세요. <Link href={s.udun}>우둔 안내</Link></li>
-          <li><b>선택 2 · 오키나와 후르츠 랜드</b> — 열대 과일 농원 배경의 퀴즈형 스토리 탐험과 새 체험, 과일 카페. 공식 요금은 성인 ¥1,200, 4세 미만 무료, 10:00–18:00(최종 입장 17:30). 비에도 둘러볼 수 있지만 정원·이동 구간이 있어 우산보다 유모차 레인커버가 편해요. 유모차 대여는 제한 수량. <Link href={s.fruits}>공식 입장·운영 안내</Link></li>
-          <li><b>커피 대안 · FLAP COFFEE Nago</b> — 영업 중이고 낮잠·시간이 맞을 때만 들르기. 커피만 마시러 우회하는 곳으로 잡지는 않는 편이 좋아요.</li>
-        </ul>
-        <p className={styles.small}>추천 이유: 실내 전시·차량형 어트랙션이 있어 날씨가 나쁠 때 고우리 해변보다 일정 조정이 쉬워요. 둘 다 입장료·추가 구매가 생길 수 있어 한 곳 선택이 아기에게도 덜 피곤합니다.</p>
+      <Card title="코스 B · 나고 체험 코스" label="비·추위에 편한 곳">
+        <p>두 곳은 차로 가까워도 입장료와 관람 시간이 각각 들어요. 렌터카가 8시간이고 낮잠도 고려해야 하므로 <b>체험지는 한 곳을 골라</b> 여유 있게 둘러보는 편을 추천해요.</p>
+        <OptionGroup title="투어">
+          <Option title="옵션 1 · 나고 파인애플 파크"><p>파인애플 열차와 자동운전 카트를 타고 전시·정원·기념품점을 둘러봐요. 0세도 카트 동승 가능, 유모차 이용 가능으로 안내되어 있습니다. 10:00–18:00(최종 입장 17:30), 성인 ¥1,500·4세 미만 무료, 약 60분 이상. 비에도 운영하지만 강풍 등 악천후에는 변경될 수 있어요. <Link href={s.pineapple}>공식 FAQ·운영 정보</Link></p></Option>
+          <Option title="옵션 2 · 오키나와 후르츠 랜드"><p>열대 과일 정원을 배경으로 미션을 풀며 돌아보는 실내외 탐험형 시설이에요. 파인애플 파크보다 이야기·퀴즈를 따라가는 관람에 관심 있을 때 추천합니다. 유모차 이동 구간과 대여 가능 여부, 당일 운영·요금은 공식 안내에서 확인하세요. <Link href={s.fruits}>공식 입장·운영 안내</Link></p></Option>
+        </OptionGroup>
+        <OptionGroup title="점심">
+          <Option title="옵션 1 · 파크 안 Palm Tree"><p>파인애플 파크 안에서 바로 식사해 이동을 줄여요. 파인애플 타코라이스·카레 등이 있고, 식사 후 파인애플을 즐길 수 있어요. 공식 안내는 11:00–17:00, 예약 불필요. <Link href={s.pineapple}>레스토랑 안내</Link></p></Option>
+          <Option title="옵션 2 · 오키나와 소바 우둔 나고점"><p>아기 음식 반입·좌식 공간·수유실 안내가 있는 가족 식사 후보예요. <b>추천 메뉴:</b> 소바류처럼 아기 식사와 분리해 먹기 쉬운 메뉴. 지점 운영시간·아기의자·이유식 데우기는 전화로 확인하세요. <Link href={s.udun}>매장 안내</Link></p></Option>
+        </OptionGroup>
+        <OptionGroup title="커피">
+          <Option title="옵션 1 · FLAP COFFEE Nago"><p>나고에서 스페셜티 커피, 라떼와 구움과자를 맛볼 수 있어요. 파크 관람 후 낮잠·반납 시간에 여유가 있을 때 들르세요. 8:00–17:00 안내, 목요일 휴무. <Link href={s.flap}>매장 안내</Link></p></Option>
+        </OptionGroup>
+        <p className={styles.small}><b>추천 이유:</b> 날씨가 좋지 않을 때 야외 해변 시간을 줄이고, 열차·카트나 실내 전시를 중심으로 보낼 수 있어요. 두 테마파크를 모두 돌기보다 한 곳만 고르면 아기 낮잠과 식사 시간을 지키기 쉽습니다.</p>
       </Card>
-      <Card title="리조트 복귀 후 · 저녁 선택" label="운전 뒤에는 쉬기">
+      <Card title="리조트 복귀 후 · 저녁" label="운전 뒤에는 쉬기">
         <ul>
           <li><b>1순위 · 객실에서 쉬고 호텔 저녁</b> — 씻기·낮잠·아기 식사 후 호텔 안에서 먹기. 브라세리의 연말 뷔페는 편하지만 특별 요금이 높으니 1인 가격과 예약 가능 여부를 확인하세요.</li>
           <li><b>2순위 · 嘉例(카리) 오키나와 이자카야</b> — 호텔 2층의 오키나와 요리·아구 돼지 샤브샤브. 늦은 저녁보다는 아기 저녁 시간에 맞춰 운영 시각·아기의자·유아 음식 반입을 호텔에 확인하고 예약.</li>
@@ -100,7 +122,7 @@ export default function OkinawaGuide() {
       <h3 className={`${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>점심·저녁 후보</h3>
       <div className={styles.grid}>
         <Card title="A · 마이몬 스시" label="초밥"><p>국제거리·현청 앞쪽의 회전초밥. 아이 메뉴·소파석 정보가 있어 가족 식사 후보예요. 혼잡한 저녁은 예약·대기, 유아 의자와 이유식 데우기를 문의하세요. 가격은 성인 기준 예산을 넉넉히 잡는 편이 좋아요. <Link href={s.maimon}>매장·후기 정보</Link></p></Card>
-        <Card title="B · POCO CAFE" label="좌식 선택"><p>국제거리 안 오키나와 음식·디저트 카페. 다다미석이 있어 아기와 앉기 편한 편이고, 유모차는 아래층에 두는 안내가 있어 계단 이동이 가능한지 확인하세요. 음식과 디저트를 한 곳에서 해결하기 좋습니다.</p></Card>
+        <Card title="B · POCO CAFE" label="다다미석"><p>국제거리 안 오키나와 음식·디저트 카페. 다다미석이 있어 아기와 앉기 편한 편이고, 유모차는 아래층에 두는 안내가 있어 계단 이동이 가능한지 확인하세요. 음식과 디저트를 한 곳에서 해결하기 좋습니다.</p></Card>
       </div>
       <Card title="시장 간식 · 마키시 공설시장" label="점심·구경"><p>생선·과일·튀김·오키나와 반찬을 둘러보고 일본 시장 분위기를 느끼기 좋아요. 점포별 영업시간이 달라 일요일 4번째 주 운영 여부도 출발 전 확인. 통로가 붐빌 수 있어 아기띠를 권해요. <Link href={s.makishi}>시장 공식 안내</Link></p></Card>
       <h3 className={`${styles.sectionTitle} ${styles.sectionTitleSpaced}`}>쇼핑·간식·실내 휴식</h3>
@@ -138,6 +160,10 @@ export default function OkinawaGuide() {
           <Link href={s.orionKids}>오리온 호텔 아동 서비스·이유식</Link>
           <Link href={s.orionPool}>오리온 호텔 풀 안내</Link>
           <Link href={s.tamaya}>TAMAYA 메뉴·운영시간</Link>
+          <Link href={s.oceanBlue}>고우리 오션타워·Ocean Blue 공식 안내</Link>
+          <Link href={s.kouriShrimp}>KOURI SHRIMP 공식 안내</Link>
+          <Link href={s.kouriCafe}>고우리섬 카페 공식 안내</Link>
+          <Link href={s.fukurubi}>Cafe FUKURUBI 공식 메뉴·운영시간</Link>
           <Link href={s.pineapple}>나고 파인애플 파크 공식 FAQ</Link>
           <Link href={s.fruits}>오키나와 후르츠 랜드 공식 티켓·운영 정보</Link>
           <Link href={s.tokyoStay}>TOKYU STAY 객실·아기 서비스</Link>
