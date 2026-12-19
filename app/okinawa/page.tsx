@@ -17,11 +17,6 @@ export default function OkinawaSchedule() {
       <p className={styles.lead}>2026년 12월 24일–28일 · 부부와 11개월 아기<br />모토부 리조트 3박 + 나하 1박</p>
     </header>
     <TripNav active="schedule" />
-    <div className={styles.summary}>
-      <div><strong>12.24–26</strong><span>오리온 모토부 리조트</span></div>
-      <div><strong>12.26</strong><span>렌터카 8시간 · 북부 선택 코스</span></div>
-      <div><strong>12.27–28</strong><span>나하 1박 · 12.28 13:30 출발</span></div>
-    </div>
     {days.map(day => <section className={styles.day} key={day.date}>
       <div className={styles.dayHead}><h2 className={styles.dayDate}>{day.date}</h2><span className={styles.dayWeek}>{day.weekday}</span></div>
       <p className={styles.area}>{day.area}</p>
